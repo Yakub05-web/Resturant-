@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Blooms Cafe</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#303221",
+                    "inverse-on-surface": "#f2f2d9",
+                    "on-background": "#1b1d0e",
+                    "surface-container-high": "#eaead1",
+                    "on-primary-fixed-variant": "#3e4a36",
+                    "outline": "#757870",
+                    "on-primary-container": "#95a38a",
+                    "on-surface": "#1b1d0e",
+                    "surface": "#fbfbe2",
+                    "surface-tint": "#55624d",
+                    "on-surface-variant": "#444841",
+                    "tertiary-fixed": "#ffdad4",
+                    "on-tertiary-fixed": "#2b1613",
+                    "secondary-container": "#fed65b",
+                    "primary-fixed": "#d9e7cc",
+                    "on-secondary-fixed-variant": "#574500",
+                    "secondary-fixed": "#ffe088",
+                    "secondary": "#735c00",
+                    "surface-bright": "#fbfbe2",
+                    "surface-dim": "#dbdcc3",
+                    "primary-container": "#2d3926",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#745c00",
+                    "surface-container-low": "#f5f5dc",
+                    "tertiary-fixed-dim": "#e3beb8",
+                    "tertiary": "#301b17",
+                    "inverse-primary": "#bdcbb1",
+                    "on-tertiary-container": "#b99791",
+                    "background": "#fbfbe2",
+                    "tertiary-container": "#48302c",
+                    "on-primary-fixed": "#131e0e",
+                    "on-secondary-fixed": "#241a00",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#efefd7",
+                    "secondary-fixed-dim": "#e9c349",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#c5c8be",
+                    "primary-fixed-dim": "#bdcbb1",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#e4e4cc",
+                    "primary": "#182312",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#5b403c",
+                    "surface-variant": "#e4e4cc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding-mobile": "20px",
+                    "gutter": "24px",
+                    "container-padding-desktop": "80px",
+                    "unit": "8px",
+                    "section-gap": "120px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Playfair Display"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .menu-tab-content { display: none; }
+        .menu-tab-content.active { display: grid; animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar (from JSON) -->
+<header class="bg-surface/90 dark:bg-surface-dim/90 font-display-lg text-display-lg font-label-sm text-label-sm fixed top-0 w-full z-50 backdrop-blur-md border-b border-outline-variant/30 shadow-sm dark:shadow-none">
+    <div class="max-w-[1200px] mx-auto w-full flex justify-between items-center px-container-mobile md:px-container-desktop h-20">
+        <div class="flex items-center gap-4">
+<!-- Hidden on desktop, shows menu icon on mobile -->
+<button aria-label="Menu" class="md:hidden text-primary dark:text-primary-fixed hover:bg-surface-variant/50 transition-colors duration-300 rounded-full p-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<span class="font-display-lg text-headline-md text-primary dark:text-primary-fixed tracking-tight">The Blooms Cafe</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-secondary dark:text-secondary-fixed-dim font-bold border-b-2 border-secondary opacity-80 transition-opacity" href="#home">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 transition-colors duration-300 px-3 py-2 rounded-lg" href="#menu">Menu</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 transition-colors duration-300 px-3 py-2 rounded-lg" href="#about">About</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 transition-colors duration-300 px-3 py-2 rounded-lg" href="#gallery">Gallery</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 transition-colors duration-300 px-3 py-2 rounded-lg" href="#contact">Contact</a>
+</nav>
+<button id="open-booking" type="button" class="hidden md:flex items-center justify-center bg-primary text-on-primary rounded-full px-8 py-3 font-label-sm text-label-sm hover:bg-primary-container transition-colors duration-300" aria-haspopup="dialog" aria-controls="booking-modal">
+            Book a Table
+        </button>
+                </div>
+            </div>
+        </header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative w-full h-[80vh] min-h-[600px] max-h-[900px] flex items-center justify-center" id="home">
+<div class="absolute inset-0 z-0">
+<div class="bg-cover bg-center w-full h-full" data-alt="A wide, stunning photograph of a high-end, modern organic luxury cafe interior. The space is bathed in soft, natural morning light filtering through large windows. The decor features creamy white walls, deep rich green velvet seating, and elegant brass or muted gold accents. Lush, minimalist floral arrangements sit on white marble tables. The aesthetic is pristine, serene, and tactile, shot with cinematic depth of field." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuArNrCJnipmmS555626inE7h1wKNQ-OL8x7a80n__ujaI0IT3hJEhmRXaQrj0gTqozXrKJmXyAvCW8qCfGN9h2utOP9rwp0FJetMoTx-QWy-pS53PSvt7-R3COEmcH5KKcQXScRq0r8DCNsgscwWdahOnVsqaepgLmkRWrn30C01-hYZtzQaPFghxpD8Is-4vn5s-tO7cG-XtRxjRk693sRxtnZIIUA-OfmUpvWbyYgDXHtKxBVNT4c')"></div>
+<div class="absolute inset-0 bg-inverse-surface/40 backdrop-blur-[2px]"></div>
+</div>
+<div class="relative z-10 text-center px-container-mobile md:px-container-desktop max-w-4xl mx-auto flex flex-col items-center">
+<h1 class="font-display-lg text-display-lg md:text-[72px] text-on-primary mb-6 leading-tight drop-shadow-lg">The Blooms Cafe</h1>
+<p class="font-body-lg text-body-lg md:text-[24px] text-surface-container-low mb-12 max-w-2xl font-light tracking-wide">Culinary Artistry in Every Bloom</p>
+<div class="flex flex-col sm:flex-row gap-6">
+<a class="bg-primary text-on-primary rounded-full px-8 py-4 font-label-sm text-label-sm hover:bg-primary-container transition-colors duration-300 text-center border border-primary" href="#menu">
+                        View Menu
+                    </a>
+<a class="bg-transparent text-surface-container-lowest border border-surface-container-lowest rounded-full px-8 py-4 font-label-sm text-label-sm hover:bg-surface-container-lowest hover:text-primary transition-colors duration-300 text-center backdrop-blur-sm" href="#book">
+                        Book Now
+                    </a>
+</div>
+</div>
+<!-- Info Strip -->
+<div class="absolute bottom-0 left-0 w-full bg-surface/95 backdrop-blur-md border-t border-outline-variant/30 py-4 hidden md:block">
+<div class="max-w-[1200px] mx-auto px-container-desktop flex justify-center gap-16 font-body-md text-body-md text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span>123 Floral Avenue, New York, NY 10012</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">schedule</span>
+<span>Tue - Sun: 8am - 10pm</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Menu Section -->
+<section class="py-section-gap px-container-mobile md:px-container-desktop max-w-[1200px] mx-auto" id="menu">
+<div class="text-center mb-16">
+<h2 class="font-display-lg text-headline-lg text-primary mb-4">Our Menu</h2>
+<div class="w-16 h-1 bg-secondary mx-auto"></div>
+</div>
+<!-- Tabs -->
+<div class="flex flex-wrap justify-center gap-4 mb-12" id="menu-tabs">
+<button class="menu-tab-btn active bg-primary text-on-primary rounded-full px-6 py-2 font-label-sm border border-primary" data-target="starters">Starters</button>
+<button class="menu-tab-btn bg-surface-container text-on-surface-variant hover:bg-surface-variant rounded-full px-6 py-2 font-label-sm border border-outline-variant/50 transition-colors" data-target="mains">Main Course</button>
+<button class="menu-tab-btn bg-surface-container text-on-surface-variant hover:bg-surface-variant rounded-full px-6 py-2 font-label-sm border border-outline-variant/50 transition-colors" data-target="desserts">Desserts</button>
+<button class="menu-tab-btn bg-surface-container text-on-surface-variant hover:bg-surface-variant rounded-full px-6 py-2 font-label-sm border border-outline-variant/50 transition-colors" data-target="drinks">Drinks</button>
+</div>
+<!-- Tab Content: Starters -->
+<div class="menu-tab-content active grid-cols-1 md:grid-cols-2 gap-gutter" id="starters">
+<!-- Menu Item Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+<div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+<img alt="Spring Burrata" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A close-up, beautifully lit food photograph of a delicate Spring Burrata salad. The creamy white burrata is centered on an artisan ceramic plate, surrounded by heirloom cherry tomatoes, fresh basil leaves, and a drizzle of olive oil. The background is a clean, slightly blurred light beige table surface. The lighting is bright and natural, highlighting the textures of the fresh ingredients." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwfsmAsZwrbuwrXMNUhn8jr8EpeV2o7BA_f17a8P3NtUC2epfd64QxOAZof9HHFjgTNCv1aZnV82F5fNORMTdwrpuf-anp0Ekn5IHbDQwtDYfdTj3Aw1kVBMmeLym1-K-ZBYBXgbD96qeXf9lILvKpWnKI2VcH-0hBg90KFplSGrzV3lIY_g9TB5w54BDvBtg0YgZAGTalk1_LroyKKzH4ijLrTu_7b9L__OYqbAZJIcjNDZqClYcw"/>
+</div>
+<div class="p-6 flex flex-col justify-center sm:w-2/3">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-display-lg text-headline-md text-primary">Spring Burrata</h3>
+<span class="font-body-md font-semibold text-secondary">$18</span>
+</div>
+<p class="font-body-md text-on-surface-variant mb-4">Heirloom tomatoes, fresh basil, balsamic glaze, toasted pine nuts, artisan sourdough.</p>
+<div class="flex gap-2 mt-auto">
+<span class="bg-surface-container-high text-primary px-3 py-1 rounded-full font-label-sm text-[12px]">Vegetarian</span>
+<span class="bg-surface-container-high text-primary px-3 py-1 rounded-full font-label-sm text-[12px]">Gluten-Free Option</span>
+</div>
+</div>
+</div>
+<!-- Menu Item Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+<div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+<img alt="Truffle Arancini" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A top-down food photo of elegant Truffle Arancini served on a sleek white plate. The golden-brown, perfectly fried risotto balls are garnished with microgreens and resting on a swoosh of creamy garlic aioli. The lighting is soft and refined, maintaining the bright, modern organic luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUvyfHZfrpvraKF4xWZUNtuGP_x6vVIXpODEw1QiJV4afsqDDL2UUseUid0mi7A41-yLe5Fv4w6GqN6NcJ9htvlKE3o0CxBxBg2-LkaVrPGSgafiv-zpINonwpP01tiXBjP0PMiK5Nwl8HNZDfksVJZ1YA-w_ko1bZ28fy8-jAQurSIeZzVKFSRNvz7DlRKCKVglGvfwsAS1UAqQcZ23ViGXzmHH88YWY7ht8famHCSx39AJ-uzL1b"/>
+</div>
+<div class="p-6 flex flex-col justify-center sm:w-2/3">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-display-lg text-headline-md text-primary">Truffle Arancini</h3>
+<span class="font-body-md font-semibold text-secondary">$16</span>
+</div>
+<p class="font-body-md text-on-surface-variant mb-4">Crispy wild mushroom risotto bites, black truffle aioli, aged parmesan snow.</p>
+</div>
+</div>
+</div>
+<!-- Tab Content: Mains (Placeholder for structure) -->
+<div class="menu-tab-content grid-cols-1 md:grid-cols-2 gap-gutter" id="mains">
+    <!-- Main Course Items -->
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Butter Chicken with Naan" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?butter-chicken"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Butter Chicken with Naan</h3>
+                <span class="font-body-md font-semibold text-secondary">$14</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Rich tomato gravy, tender chicken, served with fluffy naan.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Paneer Butter Masala" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?paneer-curry"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Paneer Butter Masala</h3>
+                <span class="font-body-md font-semibold text-secondary">$12</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Creamy paneer cooked in spiced buttery tomato sauce.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Veg Biryani" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?vegetable-biryani"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Veg Biryani</h3>
+                <span class="font-body-md font-semibold text-secondary">$13</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Aromatic basmati rice layered with spiced seasonal vegetables.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Chicken Biryani" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?chicken-biryani"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Chicken Biryani</h3>
+                <span class="font-body-md font-semibold text-secondary">$15</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Slow-cooked marinated chicken with fragrant basmati rice.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Mutton Kebab Platter" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?kebab,meat"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Mutton Kebab Platter</h3>
+                <span class="font-body-md font-semibold text-secondary">$18</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Mixed spiced mutton kebabs served with chutneys and salad.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Grilled Fish with Rice" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?grilled-fish"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Grilled Fish with Rice</h3>
+                <span class="font-body-md font-semibold text-secondary">$17</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Lemon-herb grilled fish fillet with steamed rice and greens.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Hakka Noodles" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?hakka-noodles"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Hakka Noodles</h3>
+                <span class="font-body-md font-semibold text-secondary">$11</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Stir-fried noodles with vegetables and signature sauces.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Chicken Fried Rice" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?chicken-fried-rice"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Chicken Fried Rice</h3>
+                <span class="font-body-md font-semibold text-secondary">$12</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Wok-tossed rice with vegetables and tender chicken pieces.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Pasta Alfredo" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?pasta-alfredo"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Pasta Alfredo</h3>
+                <span class="font-body-md font-semibold text-secondary">$13</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Creamy fettuccine alfredo with parmesan and cracked pepper.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Veg Steak or Sizzler" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?vegetarian-steak,sizzler"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Veg Steak / Sizzler</h3>
+                <span class="font-body-md font-semibold text-secondary">$16</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Grilled vegetarian steak served sizzling with sides.</p>
+        </div>
+    </div>
+</div>
+<div class="menu-tab-content grid-cols-1 md:grid-cols-2 gap-gutter" id="desserts">
+    <!-- Desserts -->
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Gulab Jamun" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?gulab-jamun"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Gulab Jamun</h3>
+                <span class="font-body-md font-semibold text-secondary">$6</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Warm syrup-soaked dumplings, a classic sweet treat.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Brownie with Ice Cream" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?brownie,ice-cream"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Brownie with Ice Cream</h3>
+                <span class="font-body-md font-semibold text-secondary">$8</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Warm chocolate brownie topped with vanilla ice cream.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Chocolate Cake" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?chocolate-cake"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Chocolate Cake</h3>
+                <span class="font-body-md font-semibold text-secondary">$7</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Decadent layered chocolate cake with rich frosting.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Cheesecake" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?cheesecake"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Cheesecake</h3>
+                <span class="font-body-md font-semibold text-secondary">$8</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Smooth and creamy cheesecake with buttery crust.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Fruit Custard" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?fruit-custard"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Fruit Custard</h3>
+                <span class="font-body-md font-semibold text-secondary">$6</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Seasonal fruits in a silky vanilla custard.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Ice Cream Sundae" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?ice-cream-sundae"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Ice Cream Sundae</h3>
+                <span class="font-body-md font-semibold text-secondary">$7</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Scoops of ice cream with sauce, nuts, and cherry on top.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Tiramisu" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?tiramisu"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Tiramisu</h3>
+                <span class="font-body-md font-semibold text-secondary">$9</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Classic Italian coffee-flavored dessert with mascarpone.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Caramel Pudding" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?caramel-pudding"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Caramel Pudding</h3>
+                <span class="font-body-md font-semibold text-secondary">$6</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Silky caramel custard with a delicate caramel glaze.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Rasmalai" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?rasmalai"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Rasmalai</h3>
+                <span class="font-body-md font-semibold text-secondary">$7</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Soft paneer discs soaked in sweet saffron milk.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Kunafa" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?kunafa"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Kunafa</h3>
+                <span class="font-body-md font-semibold text-secondary">$8</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Middle Eastern shredded pastry with sweet cheese filling.</p>
+        </div>
+    </div>
+</div>
+<div class="menu-tab-content grid-cols-1 md:grid-cols-2 gap-gutter" id="drinks">
+    <!-- Drinks -->
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Fresh Lime Soda" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?lime-soda"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Fresh Lime Soda</h3>
+                <span class="font-body-md font-semibold text-secondary">$4</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Refreshing muddled lime with sparkling water.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Mojito" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?mojito"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Mojito</h3>
+                <span class="font-body-md font-semibold text-secondary">$7</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Classic mint, lime, and rum refreshment.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Cold Coffee" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?cold-coffee"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Cold Coffee</h3>
+                <span class="font-body-md font-semibold text-secondary">$5</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Chilled, creamy coffee over ice.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Masala Chai" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?masala-chai,tea"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Masala Chai</h3>
+                <span class="font-body-md font-semibold text-secondary">$3</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Spiced Indian tea brewed to aromatic perfection.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Cappuccino" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?cappuccino"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Cappuccino</h3>
+                <span class="font-body-md font-semibold text-secondary">$5</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Espresso with frothed milk and a dusting of cocoa.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Fresh Orange Juice" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?orange-juice"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Fresh Orange Juice</h3>
+                <span class="font-body-md font-semibold text-secondary">$4</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Cold-pressed orange juice, served chilled.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Watermelon Juice" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?watermelon-juice"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Watermelon Juice</h3>
+                <span class="font-body-md font-semibold text-secondary">$5</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Freshly blended watermelon, light and hydrating.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Mango Shake" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?mango-shake"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Mango Shake</h3>
+                <span class="font-body-md font-semibold text-secondary">$6</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Creamy mango shake made with ripe Alphonso mangoes.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Soft Drinks" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?soft-drink,soda"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Soft Drinks</h3>
+                <span class="font-body-md font-semibold text-secondary">$3</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Selection of popular carbonated beverages.</p>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(24,35,18,0.05)] overflow-hidden flex flex-col sm:flex-row group border border-surface-container">
+        <div class="sm:w-1/3 h-48 sm:h-auto relative overflow-hidden">
+            <img alt="Mineral Water" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://source.unsplash.com/800x600/?mineral-water,bottle"/>
+        </div>
+        <div class="p-6 flex flex-col justify-center sm:w-2/3">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display-lg text-headline-md text-primary">Mineral Water</h3>
+                <span class="font-body-md font-semibold text-secondary">$2</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-4">Bottled mineral water.</p>
+        </div>
+    </div>
+</div>
+</section>
+</main>
+<!-- About, Gallery, Contact Sections -->
+<section id="about" class="py-section-gap px-container-mobile md:px-container-desktop max-w-[1200px] mx-auto">
+    <div class="text-center mb-8">
+        <h2 class="font-display-lg text-headline-lg text-primary mb-4">About Us</h2>
+        <div class="w-16 h-1 bg-secondary mx-auto"></div>
+    </div>
+    <div class="max-w-4xl mx-auto text-center font-body-md text-on-surface-variant space-y-4">
+        <p>Our restaurant serves fresh and flavorful dishes in a warm, elegant setting. We focus on quality ingredients, authentic taste, and a memorable dining experience.</p>
+        <p>We offer a multi-cuisine menu featuring Indian & Mughlai classics, contemporary cafe fare, and select international dishes crafted with passion. Our chef emphasizes seasonal produce, traditional recipes, and balanced flavors.</p>
+        <p>Our team sources fresh ingredients, prepares dishes from scratch, and presents each plate with care — creating an inviting ambience perfect for family meals, romantic dinners, and casual gatherings.</p>
+        <p class="italic">Come for the food, stay for the hospitality — book a table and taste the difference.</p>
+    </div>
+</section>
+
+<section id="gallery" class="py-section-gap px-container-mobile md:px-container-desktop max-w-[1200px] mx-auto">
+    <div class="text-center mb-8">
+        <h2 class="font-display-lg text-headline-lg text-primary mb-4">Gallery</h2>
+        <div class="w-16 h-1 bg-secondary mx-auto"></div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-[1100px] mx-auto">
+        <!-- Food photos (3-5) -->
+        <img alt="Signature Dish" class="w-full h-48 object-cover rounded-lg" src="https://source.unsplash.com/800x600/?signature-dish,plated"/>
+        <img alt="Dessert" class="w-full h-48 object-cover rounded-lg" src="https://source.unsplash.com/800x600/?dessert,cake"/>
+        <img alt="Drink" class="w-full h-48 object-cover rounded-lg" src="https://source.unsplash.com/800x600/?cocktail,drink"/>
+        <img alt="Cafe Ambience" class="w-full h-48 object-cover rounded-lg" src="https://source.unsplash.com/800x600/?restaurant-interior"/>
+        <img alt="Dining Area" class="w-full h-48 object-cover rounded-lg" src="https://source.unsplash.com/800x600/?dining-area"/>
+        <img alt="Exterior" class="w-full h-48 object-cover rounded-lg" src="https://source.unsplash.com/800x600/?restaurant-exterior"/>
+        <img alt="Chef" class="w-full h-48 object-cover rounded-lg" src="https://source.unsplash.com/800x600/?chef,kitchen"/>
+        <img alt="Private Dining" class="w-full h-48 object-cover rounded-lg" src="https://source.unsplash.com/800x600/?private-dining,event"/>
+    </div>
+</section>
+
+<section id="contact" class="py-section-gap px-container-mobile md:px-container-desktop max-w-[1200px] mx-auto">
+    <div class="text-center mb-8">
+        <h2 class="font-display-lg text-headline-lg text-primary mb-4">Contact</h2>
+        <div class="w-16 h-1 bg-secondary mx-auto"></div>
+    </div>
+    <div class="max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+        <div class="space-y-4 font-body-md text-on-surface-variant">
+            <p class="flex items-start gap-3"><span class="material-symbols-outlined">location_on</span>123 Floral Avenue, New York, NY 10012</p>
+            <p class="flex items-start gap-3"><span class="material-symbols-outlined">call</span><a class="text-primary hover:underline" href="tel:+15551234567">(555) 123-4567</a></p>
+            <p class="flex items-start gap-3"><span class="material-symbols-outlined">mail</span><a class="text-primary hover:underline" href="mailto:info@thebloomscafe.example">info@thebloomscafe.example</a></p>
+            <p class="flex items-start gap-3"><span class="material-symbols-outlined">schedule</span>Mon–Sun: 8:00 AM – 10:00 PM</p>
+            <div class="flex gap-4 mt-4">
+                <a class="bg-primary text-on-primary rounded-full px-6 py-2" href="#book">Book a Table</a>
+                <a class="bg-surface-container text-on-surface-variant rounded-full px-6 py-2 border border-outline-variant/50" href="https://www.google.com/maps/search/?api=1&query=123+Floral+Avenue+New+York+NY" target="_blank" rel="noreferrer">Get Directions</a>
+            </div>
+        </div>
+        <div>
+            <iframe class="w-full h-56 rounded-md border" src="https://www.google.com/maps?q=123+Floral+Avenue+New+York+NY&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+</section>
+<!-- Booking modal + success card -->
+<div id="booking-modal" class="fixed inset-0 z-50 hidden flex items-end md:items-center justify-center">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" data-close></div>
+    <div id="booking-panel" class="relative w-full max-w-lg mx-auto bg-surface rounded-t-lg md:rounded-lg p-6 md:p-8 transform translate-y-full transition-transform duration-300 ease-out shadow-lg">
+        <button class="absolute top-3 right-3 text-on-surface/70 md:hidden" data-close aria-label="Close booking form">✕</button>
+        <h3 id="booking-title" class="text-headline-md font-display-lg mb-4">Book a Table</h3>
+        <form id="booking-form" class="space-y-3" autocomplete="off">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex flex-col text-sm">
+                    <span class="font-label-sm mb-1">Full Name</span>
+                    <input name="fullName" required class="px-3 py-2 rounded border border-outline-variant/40 focus:ring-2 focus:ring-secondary outline-none" />
+                </label>
+                <label class="flex flex-col text-sm">
+                    <span class="font-label-sm mb-1">Phone Number</span>
+                    <input name="phone" type="tel" required class="px-3 py-2 rounded border border-outline-variant/40 focus:ring-2 focus:ring-secondary outline-none" />
+                </label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex flex-col text-sm">
+                    <span class="font-label-sm mb-1">Email</span>
+                    <input name="email" type="email" required class="px-3 py-2 rounded border border-outline-variant/40 focus:ring-2 focus:ring-secondary outline-none" />
+                </label>
+                <label class="flex flex-col text-sm">
+                    <span class="font-label-sm mb-1">Date</span>
+                    <input name="date" type="date" required class="px-3 py-2 rounded border border-outline-variant/40 focus:ring-2 focus:ring-secondary outline-none" />
+                </label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex flex-col text-sm">
+                    <span class="font-label-sm mb-1">Time Slot</span>
+                    <select name="time" required class="px-3 py-2 rounded border border-outline-variant/40 focus:ring-2 focus:ring-secondary outline-none">
+                        <option>18:00</option>
+                        <option>18:30</option>
+                        <option>19:00</option>
+                        <option>19:30</option>
+                        <option>20:00</option>
+                    </select>
+                </label>
+                <label class="flex flex-col text-sm">
+                    <span class="font-label-sm mb-1">Guests</span>
+                    <input name="guests" type="number" min="1" value="2" required class="px-3 py-2 rounded border border-outline-variant/40 focus:ring-2 focus:ring-secondary outline-none" />
+                </label>
+            </div>
+            <label class="flex flex-col text-sm">
+                <span class="font-label-sm mb-1">Seating Preference</span>
+                <select name="seating" class="px-3 py-2 rounded border border-outline-variant/40 focus:ring-2 focus:ring-secondary outline-none">
+                    <option>Indoor</option>
+                    <option>Outdoor</option>
+                    <option>Window</option>
+                </select>
+            </label>
+            <label class="flex flex-col text-sm">
+                <span class="font-label-sm mb-1">Special Request</span>
+                <textarea name="request" rows="3" class="px-3 py-2 rounded border border-outline-variant/40 focus:ring-2 focus:ring-secondary outline-none" placeholder="Allergies, occasion, etc."></textarea>
+            </label>
+
+            <div class="pt-3">
+                <button id="confirm-btn" type="submit" class="w-full inline-flex items-center justify-center gap-3 bg-primary text-on-primary rounded-full px-6 py-3 font-label-sm text-label-sm transform transition-all duration-150 disabled:opacity-60">
+                    <span class="btn-inner">Confirm Reservation</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Success card (hidden) -->
+<div id="booking-success" class="fixed inset-0 z-60 hidden items-center justify-center">
+    <div class="absolute inset-0 bg-black/30 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-md mx-auto bg-surface rounded-lg p-6 md:p-8 transform opacity-0 translate-y-6 transition-all duration-300">
+        <div class="flex items-center gap-4">
+            <svg id="success-check" class="w-12 h-12 text-green-600" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="26" cy="26" r="25" stroke="#D1FAE5" stroke-width="2" fill="#ECFDF5"/>
+                <path id="check-path" d="M16 27l6 6 14-14" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/>
+            </svg>
+            <div>
+                <h4 class="text-headline-md font-display-lg">Your table has been reserved</h4>
+                <p id="success-sub" class="text-on-surface-variant">We've sent a confirmation to your phone.</p>
+            </div>
+        </div>
+        <div id="booking-details" class="mt-4 font-body-md text-on-surface-variant space-y-1"></div>
+        <div class="mt-6 flex gap-3 justify-end">
+            <button id="done-btn" class="px-4 py-2 rounded bg-surface-container">Done</button>
+            <button id="view-btn" class="px-4 py-2 rounded bg-primary text-on-primary">View Reservation</button>
+        </div>
+    </div>
+</div>
+
+<!-- Footer (from JSON) -->
+<footer class="w-full mt-section-gap bg-tertiary dark:bg-tertiary-container text-on-tertiary dark:text-on-tertiary-container font-body-md text-body-md font-label-sm text-label-sm grid grid-cols-1 md:grid-cols-3 gap-gutter px-container-mobile md:px-container-desktop py-section-gap max-w-[1200px] mx-auto">
+<div class="flex flex-col gap-6">
+<span class="font-display-lg text-headline-lg text-on-tertiary">The Blooms Cafe</span>
+<p class="text-on-tertiary/80 max-w-sm">Culinary artistry meets warm hospitality. Join us for an unforgettable dining experience.</p>
+<div class="flex gap-4">
+<a class="text-on-tertiary/80 hover:text-secondary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined">camera_alt</span>
+</a>
+<a class="text-on-tertiary/80 hover:text-secondary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined">mail</span>
+</a>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-headline-md text-secondary-fixed mb-2">Quick Links</h4>
+<a class="text-on-tertiary/80 hover:text-on-tertiary hover:translate-y-[-2px] transition-transform duration-200 w-max outline-none focus:ring-2 focus:ring-secondary" href="#">Home</a>
+<a class="text-on-tertiary/80 hover:text-on-tertiary hover:translate-y-[-2px] transition-transform duration-200 w-max outline-none focus:ring-2 focus:ring-secondary" href="#">Menu</a>
+<a class="text-on-tertiary/80 hover:text-on-tertiary hover:translate-y-[-2px] transition-transform duration-200 w-max outline-none focus:ring-2 focus:ring-secondary" href="#">About</a>
+<a class="text-on-tertiary/80 hover:text-on-tertiary hover:translate-y-[-2px] transition-transform duration-200 w-max outline-none focus:ring-2 focus:ring-secondary" href="#">Gallery</a>
+<a class="text-on-tertiary/80 hover:text-on-tertiary hover:translate-y-[-2px] transition-transform duration-200 w-max outline-none focus:ring-2 focus:ring-secondary" href="#">Contact</a>
+<a class="text-on-tertiary/80 hover:text-on-tertiary hover:translate-y-[-2px] transition-transform duration-200 w-max outline-none focus:ring-2 focus:ring-secondary" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-headline-md text-secondary-fixed mb-2">Visit Us</h4>
+<p class="text-on-tertiary/80 flex items-start gap-2">
+<span class="material-symbols-outlined shrink-0 text-[20px]">location_on</span>
+                123 Floral Avenue<br/>New York, NY 10012
+            </p>
+<p class="text-on-tertiary/80 flex items-center gap-2">
+<span class="material-symbols-outlined shrink-0 text-[20px]">call</span>
+                (555) 123-4567
+            </p>
+<p class="text-on-tertiary/80 flex items-center gap-2">
+<span class="material-symbols-outlined shrink-0 text-[20px]">schedule</span>
+                Tue - Sun: 8am - 10pm
+            </p>
+</div>
+<div class="col-span-1 md:col-span-3 border-t border-on-tertiary/20 pt-8 mt-8 text-center text-on-tertiary/60 font-label-sm">
+            © 2024 The Blooms Cafe. All rights reserved.
+        </div>
+</footer>
+<style>
+    /* Booking button & animation styles */
+    #confirm-btn { will-change: transform, opacity; }
+    #confirm-btn.pressed { transform: scale(0.97); transition: transform 160ms ease-out; }
+    #confirm-btn .spinner { width:16px; height:16px; border:2px solid rgba(255,255,255,0.6); border-top-color: transparent; border-radius:50%; display:inline-block; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #confirm-btn.success { background-color: #10B981; border-color: #10B981; }
+    /* Check path draw animation */
+    #check-path { transition: stroke-dashoffset 360ms cubic-bezier(.22,1,.36,1); }
+    /* Success card show */
+    #booking-success .relative { transition: opacity 300ms ease, transform 300ms ease; }
+    #booking-success.show .relative { opacity: 1; transform: translateY(0); }
+    #booking-success .relative { opacity: 0; transform: translateY(12px); }
+    /* Responsive bottom-sheet behavior: booking panel open state */
+    @media (max-width: 767px) {
+        #booking-panel { border-bottom-left-radius: 0.5rem; border-bottom-right-radius: 0.5rem; }
+    }
+</style>
+
+<script>
+                // Simple Tab Logic for Menu
+                document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.menu-tab-btn');
+            const contents = document.querySelectorAll('.menu-tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active from all
+                    tabs.forEach(t => {
+                        t.classList.remove('bg-primary', 'text-on-primary', 'border-primary', 'active');
+                        t.classList.add('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant/50');
+                    });
+                    contents.forEach(c => c.classList.remove('active'));
+
+                    // Add active to clicked
+                    tab.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant/50');
+                    tab.classList.add('bg-primary', 'text-on-primary', 'border-primary', 'active');
+                    
+                    const targetId = tab.getAttribute('data-target');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+        });
+
+        // Booking modal and animated confirm flow
+        (function(){
+            const openLinks = document.querySelectorAll('a[href="#book"]');
+            const modal = document.getElementById('booking-modal');
+            const panel = document.getElementById('booking-panel');
+            const closes = modal ? modal.querySelectorAll('[data-close]') : [];
+            const form = document.getElementById('booking-form');
+            const btn = document.getElementById('confirm-btn');
+            const success = document.getElementById('booking-success');
+            const successDetails = document.getElementById('booking-details');
+            const checkPath = document.getElementById('check-path');
+            const doneBtn = document.getElementById('done-btn');
+            const viewBtn = document.getElementById('view-btn');
+
+            function openModal(e){
+                if(e) e.preventDefault();
+                if(!modal) return;
+                modal.classList.remove('hidden');
+                // animate panel in (remove translate)
+                requestAnimationFrame(()=> panel.classList.remove('translate-y-full'));
+                document.body.style.overflow = 'hidden';
+            }
+            function closeModal(){
+                if(!modal) return;
+                panel.classList.add('translate-y-full');
+                setTimeout(()=>{ modal.classList.add('hidden'); document.body.style.overflow = ''; }, 260);
+            }
+
+            openLinks.forEach(a => a.addEventListener('click', openModal));
+            closes.forEach(c => c.addEventListener('click', closeModal));
+            // Close on overlay click
+            modal && modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+            // Escape to close
+            document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ if(!modal.classList.contains('hidden')) closeModal(); if(success && success.classList.contains('show')) hideSuccess(); } });
+
+            function setButtonLoading(){
+                btn.setAttribute('aria-busy','true');
+                btn.disabled = true;
+                btn.classList.add('loading');
+                btn.querySelector('.btn-inner').innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Confirming...</span>';
+            }
+            function setButtonSuccess(){
+                btn.classList.remove('loading');
+                btn.classList.add('success');
+                btn.querySelector('.btn-inner').innerHTML = '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Table Booked Successfully</span>';
+            }
+
+            function showSuccessCard(data){
+                if(!success) return;
+                // fill details
+                successDetails.innerHTML = `
+                  <div><strong>Name:</strong> ${escapeHtml(data.fullName)}</div>
+                  <div><strong>Date:</strong> ${escapeHtml(data.date)} ${escapeHtml(data.time)}</div>
+                  <div><strong>Guests:</strong> ${escapeHtml(data.guests)}</div>
+                `;
+                success.classList.remove('hidden');
+                // animate
+                requestAnimationFrame(()=> success.classList.add('show'));
+                // draw check
+                checkPath && (checkPath.style.strokeDashoffset = '50');
+                requestAnimationFrame(()=> checkPath && (checkPath.style.strokeDashoffset = '0'));
+            }
+            function hideSuccess(){
+                if(!success) return;
+                success.classList.remove('show');
+                setTimeout(()=> success.classList.add('hidden'), 320);
+            }
+
+            function escapeHtml(str){ return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+            if(form){
+                form.addEventListener('submit', (e)=>{
+                    e.preventDefault();
+                    if(btn.disabled) return;
+                    // pressed micro-interaction
+                    btn.classList.add('pressed');
+                    setTimeout(()=> btn.classList.remove('pressed'), 160);
+
+                    // start loading
+                    setTimeout(()=>{
+                        setButtonLoading();
+                        // simulate network request
+                        const formData = Object.fromEntries(new FormData(form).entries());
+                        setTimeout(()=>{
+                            // success state
+                            setButtonSuccess();
+                            // show success card after short delay
+                            setTimeout(()=>{
+                                showSuccessCard(formData);
+                                // keep modal open behind or close it
+                                closeModal();
+                            }, 380);
+                        }, 900);
+                    }, 180);
+                });
+            }
+
+            doneBtn && doneBtn.addEventListener('click', ()=>{ hideSuccess(); });
+            viewBtn && viewBtn.addEventListener('click', ()=>{ /* Could open reservation details page */ alert('View Reservation - feature not implemented.'); });
+        })();
+    </script>
+</body></html>
